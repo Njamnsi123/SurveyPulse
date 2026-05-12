@@ -22,13 +22,12 @@ class SurveyController extends Controller
             ->pluck('survey_id')
             ->toArray();
 
-        $surveys = Survey::where(function ($q) {
-            $q->where('status', 'active')
-                ->orWhere('status', 'scheduled');
-        })
+        $surveys = Survey::whereIn('status', ['active', 'scheduled', 'closed'], 'and', false)
             ->where(function ($query) use ($user) {
                 $query->whereDoesntHave('targets')
-                    ->orWhereHas('targets', fn($q) => $q->where('department', $user->department ?? ''));
+                    ->orWhereHas('targets', function ($query) use ($user) {
+                        $query->where('department', $user->department ?? '');
+                    });
             })
             ->with(['category', 'creator'])
             ->withCount('questions')

@@ -59,9 +59,9 @@ html:not(.dark) {
   --shadow-lg: 0 20px 60px rgba(0,0,0,0.1);
 }
 
-/* ═══════════════════════════════════════
-   RESET & BASE
-   ═══════════════════════════════════════ */
+
+   /* RESET & BASE */
+   
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -83,9 +83,9 @@ input, select, textarea { font-family: 'Manrope', sans-serif; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-/* ═══════════════════════════════════════
-   BACKGROUND EFFECTS
-   ═══════════════════════════════════════ */
+
+   /* BACKGROUND EFFECTS */
+   
 .bg-noise {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
@@ -102,16 +102,16 @@ input, select, textarea { font-family: 'Manrope', sans-serif; }
 @keyframes gFloat1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-50px,80px); } }
 @keyframes gFloat2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(60px,-60px); } }
 
-/* ═══════════════════════════════════════
-   VIEW SYSTEM
-   ═══════════════════════════════════════ */
+
+   /* VIEW SYSTEM */
+   
 .view { display: none; position: relative; z-index: 1; min-height: 100vh; }
 .view.active { display: block; animation: viewIn 0.4s ease-out; }
 @keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
 
-/* ═══════════════════════════════════════
-   SURVEY LIST VIEW
-   ═══════════════════════════════════════ */
+
+   /* SURVEY LIST VIEW */
+  
 .list-header {
   max-width: 960px; margin: 0 auto;
   padding: 40px 24px 0;
@@ -368,9 +368,9 @@ html:not(.dark) .filter-tab.active { color: #fff; }
 
 .empty-desc { font-size: 14px; color: var(--text-3); }
 
-/* ═══════════════════════════════════════
-   SURVEY TAKING VIEW
-   ═══════════════════════════════════════ */
+
+   /* SURVEY TAKING VIEW */
+   
 .survey-view {
   display: flex; flex-direction: column; min-height: 100vh;
 }
@@ -477,7 +477,7 @@ html:not(.dark) .filter-tab.active { color: #fff; }
   line-height: 1.35; letter-spacing: -0.3px; margin-bottom: 32px;
 }
 
-/* ── Question Types ── */
+/*  Question Types  */
 
 /* Single Choice */
 .choice-list { display: flex; flex-direction: column; gap: 10px; }
@@ -833,9 +833,9 @@ textarea.text-input { min-height: 140px; line-height: 1.6; }
   font-style: italic; color: var(--text-3);
 }
 
-/* ═══════════════════════════════════════
-   COMPLETION VIEW
-   ═══════════════════════════════════════ */
+
+   /* COMPLETION VIEW */
+   
 .complete-wrapper {
   display: flex; flex-direction: column; align-items: center;
   justify-content: center; min-height: 100vh; padding: 40px 24px;
@@ -921,9 +921,9 @@ textarea.text-input { min-height: 140px; line-height: 1.6; }
   100% { transform: translate(var(--tx), var(--ty)) rotate(var(--tr)); opacity: 0; }
 }
 
-/* ═══════════════════════════════════════
-   EXIT MODAL
-   ═══════════════════════════════════════ */
+
+   /* EXIT MODAL */
+   
 .modal-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.5);
   display: flex; align-items: center; justify-content: center;
@@ -970,9 +970,9 @@ textarea.text-input { min-height: 140px; line-height: 1.6; }
 
 .btn-modal-confirm:hover { background: var(--coral-dim); }
 
-/* ═══════════════════════════════════════
-   TOAST
-   ═══════════════════════════════════════ */
+
+   /* TOAST */
+  
 .toast-container {
   position: fixed; top: 20px; right: 20px; z-index: 150;
   display: flex; flex-direction: column; gap: 10px;
@@ -1002,9 +1002,9 @@ textarea.text-input { min-height: 140px; line-height: 1.6; }
 @keyframes toastSlide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
 @keyframes toastOut { to { opacity: 0; transform: translateX(30px); } }
 
-/* ═══════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════ */
+
+   /* RESPONSIVE */
+
 @media (max-width: 920px) {
   .survey-grid { grid-template-columns: 1fr; }
 }

@@ -98,8 +98,10 @@ class QuestionController extends Controller
      */
     public function destroy(Survey $survey, Question $question)
     {
-        $question->options()->delete();
-        $question->delete();
+        DB::transaction(function () use ($question) {
+            $question->options()->delete();
+            $question->forceDelete();
+        });
 
         return response()->json(['success' => true]);
     }
@@ -116,9 +118,12 @@ class QuestionController extends Controller
         ]);
 
         foreach ($request->order as $index => $questionId) {
-            Question::where('id', $questionId)
-                ->where('survey_id', $survey->id)
-                ->update(['order' => $index]);
+            $question = $survey->questions()->find($questionId);
+
+            if ($question) {
+                $question->order = $index;
+                $question->save();
+            }
         }
 
         return response()->json(['success' => true]);
