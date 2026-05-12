@@ -29,19 +29,25 @@ class ExportService
         return $pdf->download($survey->title . '-responses.pdf');
     }
 
-    
 
-    
-     Export survey responses as Excel.
-     Requires: maatwebsite/excel
-     Install: composer require maatwebsite/excel
-    
-     
+
+
+    //  Export survey responses as Excel.
+    //  Requires: maatwebsite/excel
+    //  Install: composer require maatwebsite/excel
+
+
 
     public function exportExcel(Survey $survey)
     {
+        $survey->load([
+            'questions.options',
+            'questions.answers',
+            'responses',
+        ]);
+
         return Excel::download(
-            new SurveyExport($survey),
+            new SurveyExport($survey, $survey->questions->toArray()),
             $survey->title . '-responses.xlsx'
         );
     }

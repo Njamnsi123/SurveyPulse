@@ -30,7 +30,7 @@ function setGreeting() {
     var g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
     var name = window.APP ? window.APP.user.name : '';
     var el = document.getElementById('greeting');
-    if (el) el.textContent = g + (name ? ', ' + name : '') + ' — here are your available surveys';
+    if (el) el.textContent = g + (name ? ', ' + name : '') + '.... here are your available surveys';
 }
 
 function renderStats() {

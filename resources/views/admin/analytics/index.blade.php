@@ -75,12 +75,19 @@
 @endif
 
 @endsection
-
 @push('scripts')
+<script>
+// Always defined — works whether a survey is selected or not
+function loadSurveyAnalytics() {
+    const id = document.getElementById('analyticsSelect').value;
+    if (id) window.location.href = `/admin/analytics/${id}`;
+}
+</script>
+
 @if($selected)
 <script>
-const dailyLabels = @json($dailyLabels);
-const dailyData   = @json($dailyData);
+const dailyLabels  = @json($dailyLabels);
+const dailyData    = @json($dailyData);
 const questionData = @json($questionData);
 
 // Daily trend bar chart
@@ -95,7 +102,7 @@ new Chart(document.getElementById('chartDailyTrend'), {
                   y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#5C6080', font: { size: 10 } } } } }
 });
 
-// Distribution doughnut - first choice question
+// Distribution doughnut
 const firstChoice = questionData.find(q => q.labels && q.labels.length > 0);
 if (firstChoice) {
     const colors = ['#6366F1','#22C55E','#F59E0B','#EF4444','#8B5CF6','#22D3EE','#FB7185'];
@@ -127,11 +134,6 @@ if (questionData.length > 0) {
             scales: { x: { grid: { display: false }, ticks: { color: '#5C6080', font: { size: 10 } } },
                       y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#5C6080', font: { size: 10 } } } } }
     });
-}
-
-function loadSurveyAnalytics() {
-    const id = document.getElementById('analyticsSelect').value;
-    if (id) window.location.href = `/admin/analytics/${id}`;
 }
 </script>
 @endif

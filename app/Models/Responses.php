@@ -40,17 +40,18 @@ class Responses extends Model
 
     public function answers()
     {
-        return $this->hasMany(Answer::class);
+        return $this->hasMany(Answer::class, 'response_id');
     }
-    // public function surveyQuestions()
-    // {
-    //     return $this->hasManyThrough(
-    //         Question::class,
-    //         Survey::class,
-    //         'id',        // surveys.id
-    //         'survey_id', // questions.survey_id
-    //         'survey_id', // responses.survey_id
-    //         'id'
-    //     );
-    // }
+
+    public function surveyQuestions()
+    {
+        return $this->hasManyThrough(
+            Question::class,
+            Survey::class,
+            'id',
+            'survey_id',
+            'survey_id',
+            'id'
+        );
+    }
 }

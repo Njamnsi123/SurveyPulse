@@ -12,10 +12,10 @@
 
     <div class="header-right">
 
-        <div class="header-search">
+        {{-- <div class="header-search">
             <i class="fas fa-search"></i>
             <input type="text" placeholder="Search...">
-        </div>
+        </div> --}}
 
         <button class="btn-icon" onclick="toggleTheme()" title="Toggle Theme">
             <i class="fas fa-moon" id="themeIcon"></i>

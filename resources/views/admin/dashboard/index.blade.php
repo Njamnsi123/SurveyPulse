@@ -90,7 +90,7 @@
                     @endif
                     {{ $activity->description }}
                     @if($activity->survey)
-                        — <strong>{{ $activity->survey->title }}</strong>
+                        ....<strong>{{ $activity->survey->title }}</strong>
                     @endif
                 </div>
                 <div class="activity-time">{{ $activity->created_at->diffForHumans() }}</div>

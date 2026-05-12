@@ -3,58 +3,24 @@
 namespace App\Exports;
 
 use App\Models\Survey;
+use App\Exports\Sheets\SurveySummarySheet;
+use App\Exports\Sheets\SurveyQuestionSheet;
+use App\Exports\Sheets\SurveyResponsesSheet;
+use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 
-use Maatwebsite\Excel\Concerns\FromCollection;
-
-use Maatwebsite\Excel\Concerns\WithHeadings;
-
-class SurveyExport implements FromCollection, WithHeadings
-
+class SurveyExport implements WithMultipleSheets
 {
+    public function __construct(
+        protected Survey $survey,
+        protected array  $questionData
+    ) {}
 
-    protected $survey;
-
-    public function __construct(Survey $survey)
-
+    public function sheets(): array
     {
-
-        $this->survey = $survey;
-    }
-
-    public function headings(): array
-
-    {
-
-        $headings = ['Response ID'];
-
-        foreach ($this->survey->questions as $question) {
-
-            $headings[] = $question->question_text;
-        }
-
-        return $headings;
-    }
-
-    public function collection()
-
-    {
-
-        $data = [];
-
-        foreach ($this->survey->responses as $response) {
-
-            $row = [$response->id];
-
-            foreach ($this->survey->questions as $question) {
-
-                $answer = $response->answers->where('question_id', $question->id)->first();
-
-                $row[] = $answer ? $answer->answer_text : '';
-            }
-
-            $data[] = $row;
-        }
-
-        return collect($data);
+        return [
+            new SurveySummarySheet($this->survey),
+            new SurveyQuestionSheet($this->questionData),
+            new SurveyResponsesSheet($this->survey),
+        ];
     }
 }

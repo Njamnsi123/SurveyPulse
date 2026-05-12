@@ -18,24 +18,17 @@ class Answer extends Model
     ];
 
     protected $casts = [
-        'value' => 'array', // FIXED
-           'rating_value' => 'integer',
+        'value'        => 'array',
+        'rating_value' => 'integer',
     ];
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Relationships
-    |--------------------------------------------------------------------------
-    */
 
     public function response()
     {
-        return $this->belongsTo(Responses::class);
+        return $this->belongsTo(Responses::class, 'response_id');
     }
 
     public function question()
     {
-        return $this->belongsTo(Question::class);
+        return $this->belongsTo(Question::class, 'question_id');
     }
 }

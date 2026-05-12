@@ -7,20 +7,17 @@ use App\Http\Controllers\User\SurveyController as UserSurveyController;
 
 /*
 |--------------------------------------------------------------------------
-| Root
+| Welcome page — public, no auth required
 |--------------------------------------------------------------------------
 */
 
 Route::get('/', function () {
-    if (!Auth::check()) return redirect()->route('login');
-    return Auth::user()->role === 'admin'
-        ? redirect()->route('admin.dashboard')
-        : redirect()->route('surveys.index');
-});
+    return view('welcome');
+})->name('welcome');
 
 /*
 |--------------------------------------------------------------------------
-| Breeze posts login here — we redirect by role
+| After login Breeze redirects here — we send by role
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->get('/dashboard', function () {
@@ -44,11 +41,9 @@ Route::middleware('auth')->group(function () {
 /*
 |--------------------------------------------------------------------------
 | User (Respondent) Routes
-| NOTE: No role middleware here — RoleMiddleware handles the redirect
-| so there is no loop. Auth middleware is enough.
 |--------------------------------------------------------------------------
 */
-Route::middleware(['auth'])->group(function () {
+Route::middleware('auth')->group(function () {
     Route::get('/surveys', [UserSurveyController::class, 'index'])->name('surveys.index');
     Route::get('/surveys/{survey}', [UserSurveyController::class, 'show'])->name('surveys.show');
     Route::post('/surveys/{survey}/submit', [UserSurveyController::class, 'submit'])->name('surveys.submit');
@@ -56,4 +51,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/my-surveys', [UserSurveyController::class, 'mySurveys'])->name('surveys.mine');
 });
 
+/*
+|--------------------------------------------------------------------------
+| Breeze auth routes (login, register, logout, etc.)
+|--------------------------------------------------------------------------
+*/
 require __DIR__ . '/auth.php';

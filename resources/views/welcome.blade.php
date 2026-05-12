@@ -3,299 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config('app.name', 'SurveyPulse') }} — Welcome</title>
-    @vite('resources/css/welcome.css')
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>{{ config('app.name', 'SurveyPulse') }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/welcome.css') }}">
 </head>
 <body>
-    <!-- Background Atmosphere -->
-    <div class="bg-atmosphere">
-        <div class="bg-orb"></div>
-        <div class="bg-orb"></div>
-        <div class="bg-orb"></div>
-        <div class="grid-overlay"></div>
-    </div>
 
-    <!-- Navbar -->
-   <nav class="navbar">
-    <a class="logo" href="{{ url('/') }}">
-        <div class="logo-icon"><i class="fas fa-chart-bar"></i></div>
-        <div class="logo-text">{{ config('app.name', 'Survey') }}</div>
+<div class="bg-noise"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<!-- Navbar -->
+<nav class="w-nav">
+    <a href="{{ url('/') }}" class="w-logo">
+        <div class="w-logo-icon"><i class="fas fa-chart-line"></i></div>
+        <span class="w-logo-name">SurveyPulse</span>
     </a>
-
-    <div class="nav-actions">
+    <div class="w-nav-links">
         @auth
-            <a href="{{ route('dashboard') }}" class="btn btn-primary">
-                Dashboard
-            </a>
-
-            <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+            <a href="{{ route('dashboard') }}" class="w-btn w-btn-primary">Dashboard</a>
+            <form method="POST" action="{{ route('logout') }}" style="display:inline">
                 @csrf
-                <button type="submit" class="btn btn-ghost">
-                    Logout
-                </button>
+                <button type="submit" class="w-btn w-btn-ghost">Logout</button>
             </form>
+        @else
+            <a href="{{ route('login') }}" class="w-btn w-btn-ghost">Login</a>
+            <a href="{{ route('register') }}" class="w-btn w-btn-primary">Get Started</a>
         @endauth
-
-        @guest
-            <a href="{{ route('login') }}" class="btn btn-ghost">
-                <i class="fas fa-arrow-right-to-bracket"></i> Login
-            </a>
-
-            <a href="{{ route('register') }}" class="btn btn-primary">
-                Register
-            </a>
-        @endguest
     </div>
 </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-badge">
-            <div class="pulse"></div>
-            Trusted Survey Platform
-        </div>
-        <h1 class="hero-title">
-            Capture <span class="highlight">Insights</span> That Drive Real Change
-        </h1>
-        <p class="hero-subtitle">
-            SurveyPulse empowers organizations to create meaningful surveys and collect actionable feedback from respondents — all through a seamless, modern platform.
-        </p>
-       @guest
-    <a href="{{ route('register') }}" class="btn btn-primary btn-large">
-        <i class="fas fa-rocket"></i> Get Started Free
-    </a>
-@endguest
+<!-- Hero -->
+<section class="w-hero">
+    <div class="w-hero-badge">
+        <span class="w-pulse"></span> Live Platform
+    </div>
+    <h1 class="w-hero-title">
+        Your voice shapes<br><span class="w-hero-accent">better decisions</span>
+    </h1>
+    <p class="w-hero-sub">
+        SurveyPulse connects organizations with the people who matter most. Complete surveys, share feedback, and help drive real change.
+    </p>
+    <div class="w-hero-actions">
+        @auth
+            <a href="{{ route('dashboard') }}" class="w-cta-btn">
+                Go to Dashboard <i class="fas fa-arrow-right"></i>
+            </a>
+        @else
+            <a href="{{ route('register') }}" class="w-cta-btn">
+                Get Started Free <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="{{ route('login') }}" class="w-ghost-btn">Sign In</a>
+        @endauth
+    </div>
+</section>
 
-@auth
-    <a href="{{ route('dashboard') }}" class="btn btn-primary btn-large">
-        Go to Dashboard
-    </a>
-@endauth
+<!-- Features -->
+<section class="w-features reveal">
+    <div class="w-features-inner">
+        <p class="w-section-label">How It Works</p>
+        <h2 class="w-section-title">Simple for everyone</h2>
 
-<button class="btn btn-secondary btn-large" onclick="scrollToAim()">
-    <i class="fas fa-bullseye"></i> Our Mission
-</button>
-    </section>
+        <div class="w-cards">
 
-    <!-- Aim / Mission Section -->
-    <section class="aim-section reveal" id="aim-section">
-        <div class="aim-container">
-            <p class="section-label">Our Mission</p>
-            <h2 class="aim-title">Bridging the gap between organizations and the voices that matter most</h2>
-            <p class="aim-text">
-                Our aim is to provide a robust, user-friendly platform where administrators can effortlessly create and distribute surveys, while respondents enjoy a smooth, intuitive experience in sharing their opinions. We believe that every voice counts — and the right data, collected the right way, leads to better decisions and stronger outcomes for everyone.
-            </p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon orange">
-                        <i class="fas fa-pen-ruler"></i>
-                    </div>
-                    <h3>Admin-Crafted Surveys</h3>
-                    <p>Administrators design and publish surveys with multiple question types, targeting specific groups for precise data collection.</p>
+            <div class="w-card">
+                <div class="w-card-icon" style="background:rgba(52,211,153,0.12);color:var(--accent)">
+                    <i class="fas fa-clipboard-list"></i>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon gold">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3>Effortless Responses</h3>
-                    <p>Respondents browse available surveys, answer questions, and submit feedback through a clean, accessible interface.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon cyan">
-                        <i class="fas fa-chart-pie"></i>
-                    </div>
-                    <h3>Powerful Analytics</h3>
-                    <p>Real-time dashboards with charts, graphs, and exportable reports turn raw data into clear, actionable insights.</p>
-                </div>
+                <h3>Browse Surveys</h3>
+                <p>See all surveys available to you. Filter by category or search by keyword.</p>
             </div>
-        </div>
-    </section>
 
-    <!-- Stats Bar -->
-    <section class="stats-bar reveal">
-        <div class="stats-container">
-            <div class="stat-item">
-                <div class="stat-number" data-count="10000">0</div>
-                <div class="stat-label">Surveys Created</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" data-count="50000">0</div>
-                <div class="stat-label">Responses Collected</div>
-            </div>
-            <div class="stat-item">
-                <div class="stat-number" data-count="200">0</div>
-                <div class="stat-label">Organizations</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <p>&copy; 2026 SurveyPulse. Empowering decisions through data.</p>
-    </footer>
-
-    <!-- Login Modal -->
-    <div class="modal-overlay" id="login-modal">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModals()">
-                <i class="fas fa-xmark"></i>
-            </button>
-            <div class="modal-header">
-                <h2>Welcome back</h2>
-                <p>Sign in to your account</p>
-            </div>
-            <form id="login-form" onsubmit="handleLogin(event)">
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" class="form-input" placeholder="you@example.com" required>
+            <div class="w-card">
+                <div class="w-card-icon" style="background:rgba(251,191,36,0.12);color:var(--gold)">
+                    <i class="fas fa-pen-to-square"></i>
                 </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <div class="password-wrapper">
-                        <input type="password" class="form-input" placeholder="Enter your password" required>
-                        <button type="button" class="password-toggle" onclick="togglePassword(this)">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary form-submit btn-large">
-                    <i class="fas fa-arrow-right-to-bracket"></i> Sign In
-                </button>
-            </form>
-            <div class="form-footer">
-                Don't have an account? <a onclick="switchModal('register')">Register</a>
+                <h3>Answer Questions</h3>
+                <p>Go through surveys question by question. Rate, choose, or type your answers at your own pace with autosave.</p>
             </div>
+
+            <div class="w-card">
+                <div class="w-card-icon" style="background:rgba(167,139,250,0.12);color:var(--purple)">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <h3>Submit & Done</h3>
+                <p>Review your answers before submitting. Your responses are saved immediately and contribute to real outcomes.</p>
+            </div>
+
         </div>
     </div>
+</section>
 
-    <!-- Register Modal -->
-    <div class="modal-overlay" id="register-modal">
-        <div class="modal">
-            <button class="modal-close" onclick="closeModals()">
-                <i class="fas fa-xmark"></i>
-            </button>
-            <div class="modal-header">
-                <h2>Create account</h2>
-                <p>Join SurveyPulse today</p>
-            </div>
-            <form id="register-form" onsubmit="handleRegister(event)">
-                <div class="form-group">
-                    <label>Full Name</label>
-                    <input type="text" class="form-input" placeholder="John Doe" required>
-                </div>
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" class="form-input" placeholder="you@example.com" required>
-                </div>
-                <div class="form-group">
-                    <label>Role</label>
-                    <select class="form-select" required>
-                        <option value="" disabled selected>Select your role</option>
-                        <option value="respondent">Respondent</option>
-                        <option value="admin">Administrator</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Password</label>
-                    <div class="password-wrapper">
-                        <input type="password" class="form-input" placeholder="Create a strong password" required>
-                        <button type="button" class="password-toggle" onclick="togglePassword(this)">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary form-submit btn-large">
-                    <i class="fas fa-user-plus"></i> Create Account
-                </button>
-            </form>
-            <div class="form-footer">
-                Already have an account? <a onclick="switchModal('login')">Sign in</a>
-            </div>
-        </div>
+<!-- CTA -->
+<section class="w-cta reveal">
+    <h2>Ready to make your voice heard?</h2>
+    <p>Join and start completing surveys today.</p>
+    @guest
+    <a href="{{ route('register') }}" class="w-cta-btn">
+        Create Your Account <i class="fas fa-arrow-right"></i>
+    </a>
+    @endguest
+    @auth
+    <a href="{{ route('surveys.index') }}" class="w-cta-btn">
+        Browse Surveys <i class="fas fa-arrow-right"></i>
+    </a>
+    @endauth
+</section>
+
+<!-- Footer -->
+<footer class="w-footer">
+    <div class="w-logo" style="margin-bottom:0">
+        <div class="w-logo-icon" style="width:30px;height:30px;font-size:13px"><i class="fas fa-chart-line"></i></div>
+        <span class="w-logo-name" style="font-size:15px">SurveyPulse</span>
     </div>
+    <p style="font-size:13px;color:var(--text-3)">&copy; {{ date('Y') }} SurveyPulse. Empowering decisions through data.</p>
+</footer>
 
-    <!-- Toast Container -->
-    <div class="toast-container" id="toast-container"></div>
-
-    <script>
-    /* ─── Theme Detection ─── */
-    if (window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(event) {
-        if (event.matches) {
-            document.documentElement.classList.remove('light');
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.add('light');
-            document.documentElement.classList.remove('dark');
+<script>
+function handleReveal() {
+    document.querySelectorAll('.reveal').forEach(function(el) {
+        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+            el.classList.add('visible');
         }
     });
-
-    /* ─── Smooth Scroll ─── */
-    function scrollToAim() {
-        const aimSection = document.getElementById('aim-section');
-        if (aimSection) {
-            aimSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-    }
-
-    /* ─── Scroll Reveal Animation ─── */
-    function handleReveal() {
-        const reveals = document.querySelectorAll('.reveal');
-        reveals.forEach(function(el) {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight - 80) {
-                el.classList.add('visible');
-            }
-        });
-    }
-
-    window.addEventListener('scroll', handleReveal);
-    window.addEventListener('load', handleReveal);
-
-    /* ─── Counter Animation ─── */
-    function animateCounters() {
-        const counters = document.querySelectorAll('[data-count]');
-
-        counters.forEach(function(counter) {
-            const target = parseInt(counter.getAttribute('data-count'), 10);
-            const duration = 2000;
-            let startTime = null;
-
-            function step(timestamp) {
-                if (!startTime) startTime = timestamp;
-
-                const progress = Math.min((timestamp - startTime) / duration, 1);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const current = Math.floor(eased * target);
-
-                counter.textContent = current.toLocaleString() + '+';
-
-                if (progress < 1) {
-                    requestAnimationFrame(step);
-                }
-            }
-
-            const observer = new IntersectionObserver(function(entries) {
-                entries.forEach(function(entry) {
-                    if (entry.isIntersecting) {
-                        requestAnimationFrame(step);
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.5 });
-
-            observer.observe(counter);
-        });
-    }
-
-    animateCounters();
+}
+window.addEventListener('scroll', handleReveal);
+window.addEventListener('load', handleReveal);
 </script>
-@yield('content')
 </body>
 </html>

@@ -1,104 +1,110 @@
-@extends('layouts.guest')
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login {{ config('app.name', 'SurveyPulse') }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+</head>
+<body>
 
-@section('content')
-<div class="auth-container">
+<div class="bg-noise"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
 
-    <!-- Left Branding Section -->
-    <div class="auth-left">
-        <h1>SurveyPulse</h1>
-        <p>Gain powerful insights. Make smarter decisions.</p>
-    </div>
+<div class="auth-wrap">
+    <div class="auth-card">
 
-    <!-- Right Login Card -->
-    <div class="auth-right">
-        <div class="auth-card">
+        <a href="{{ url('/') }}" class="auth-brand">
+            <div class="auth-brand-icon"><i class="fas fa-chart-line"></i></div>
+            <span class="auth-brand-name">SurveyPulse</span>
+        </a>
 
-            <div class="card-header">
-                <h2>Welcome Back</h2>
-                <p>Sign in to continue</p>
-            </div>
+        <h1 class="auth-title">Welcome back</h1>
+        <p class="auth-sub">Sign in to continue to your surveys</p>
 
-            @if (session('status'))
-                <div class="status-message">
-                    {{ session('status') }}
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('login') }}">
-                @csrf
-
-                <!-- Email -->
-                <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email"
-                           name="email"
-                           value="{{ old('email') }}"
-                           required
-                           autofocus>
-                    @error('email')
-                        <span class="error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <!-- Password -->
-                <div class="form-group">
-                    <label>Password</label>
-                    <div class="password-wrapper">
-                        <input type="password"
-                               name="password"
-                               id="password"
-                               required>
-                        <button type="button" onclick="togglePassword()" class="password-toggle">
-                            <i class="fas fa-eye" id="toggleIcon"></i>
-                        </button>
-                    </div>
-                    @error('password')
-                        <span class="error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <!-- Remember + Forgot -->
-                <div class="form-options">
-                    <label class="remember">
-                        <input type="checkbox" name="remember">
-                        Remember me
-                    </label>
-
-                    @if (Route::has('password.request'))
-                        <a href="{{ route('password.request') }}" class="forgot">
-                            Forgot password?
-                        </a>
-                    @endif
-                </div>
-
-                <button type="submit" class="btn-primary">
-                    Sign In
-                </button>
-
-            </form>
-
-            <div class="auth-footer">
-                Don’t have an account?
-                <a href="{{ route('register') }}">Create one</a>
-            </div>
-
+        @if ($errors->any())
+        <div class="auth-alert">
+            <i class="fas fa-circle-exclamation"></i> {{ $errors->first() }}
         </div>
-    </div>
+        @endif
 
+        @if (session('status'))
+        <div class="auth-alert auth-alert-success">
+            <i class="fas fa-check-circle"></i> {{ session('status') }}
+        </div>
+        @endif
+
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
+
+            <div class="auth-field">
+                <label class="auth-label" for="email">Email Address</label>
+                <input
+                    class="auth-input {{ $errors->has('email') ? 'is-invalid' : '' }}"
+                    type="email" id="email" name="email"
+                    value="{{ old('email') }}"
+                    placeholder="you@example.com"
+                    required autofocus autocomplete="username">
+                @error('email')
+                <p class="auth-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="auth-field">
+                <label class="auth-label" for="password">Password</label>
+                <div class="auth-pw-wrap">
+                    <input
+                        class="auth-input {{ $errors->has('password') ? 'is-invalid' : '' }}"
+                        type="password" id="password" name="password"
+                        placeholder="Enter your password"
+                        required autocomplete="current-password">
+                    <button type="button" class="auth-pw-toggle" onclick="togglePw('password',this)">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                @error('password')
+                <p class="auth-error">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="auth-row">
+                <label class="auth-remember">
+                    <input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>
+                    <span>Remember me</span>
+                </label>
+                @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" class="auth-forgot">Forgot password?</a>
+                @endif
+            </div>
+
+            <button type="submit" class="auth-submit">
+                <i class="fas fa-arrow-right-to-bracket"></i> Sign In
+            </button>
+        </form>
+
+        <p class="auth-footer-note">
+            Don't have an account? <a href="{{ route('register') }}">Create one</a>
+        </p>
+
+    </div>
 </div>
 
 <script>
-function togglePassword() {
-    const password = document.getElementById('password');
-    const icon = document.getElementById('toggleIcon');
-
-    if (password.type === "password") {
-        password.type = "text";
-        icon.classList.replace("fa-eye", "fa-eye-slash");
+function togglePw(id, btn) {
+    var input = document.getElementById(id);
+    var icon  = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
     } else {
-        password.type = "password";
-        icon.classList.replace("fa-eye-slash", "fa-eye");
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
     }
 }
 </script>
-@endsection
+</body>
+</html>
